@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>这是我的登录页面</title>
+    <link rel="stylesheet" href="../css/StyleSheet.css" type="text/css" />
+    <script src="../js/javascript.js" type="text/javascript"></script>
+</head>
+<body>
+    <div id="first">
+        <fieldset>
+            <legend>用 AJAX 调用后端接口</legend>
+            <form method="post" onsubmit="return sendAjaxRequest(event);">
+                <input type="text" name="name" id="name" placeholder="用户名" /><br />
+                <input type="password" name="mima" id="mima" placeholder="密码" /><br />
+                <input type="submit" value="提交" id="btn_1" />
+                <input type="reset" value="重置" /><br />
+
+            </form>
+            <p><span>没有账户?</span><a href="/register" target="_blank">注册</a></p>
+        </fieldset>
+    </div>
+    <div id="result"></div>
+
+    <!-- 添加一个按钮和 img 标签 -->
+    <button id="loadImageBtn">加载图片</button>
+    <button id="dispear">取消</button>
+    <img id="asyncImage" alt="异步加载的图片" style="display:none; max-width: 100%; height: auto;" />
+
+    <script>
+        // 绑定按钮点击事件
+        document.getElementById('loadImageBtn').addEventListener('click', async () => {
+            try {
+                // 使用 fetch 请求后端的图片
+                const response = await fetch('/async-img');
+                if (!response.ok) {
+                    throw new Error('图片加载失败');
+                }
+
+                // 将响应数据转换为 Blob 对象
+                const blob = await response.blob();
+
+                // 创建一个本地 URL 并设置到 img 标签
+                const imageUrl = URL.createObjectURL(blob);
+
+                // 直接获取文本数据
+                const imgElement = document.getElementById('asyncImage');
+                imgElement.src = imageUrl;
+                imgElement.style.display = 'block'; // 显示图片
+            } catch (error) {
+                console.error('加载图片时出错:', error);
+                alert('无法加载图片，请稍后重试');
+            }
+        });
+        document.getElementById('dispear').addEventListener('click', () => {
+            const imgElement = document.getElementById('asyncImage');
+            imgElement.style.display = 'none'; // 隐藏图片
+        });
+    </script>
+
+</body>
+</html>

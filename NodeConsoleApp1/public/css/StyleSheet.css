@@ -1,0 +1,13 @@
+#first {
+    margin: 0 auto;
+    width: 50%;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+}
+a:link {color:#f01616
+            }
+a:visited{color:#1426ec}
+a:hover {
+    color: #f01616
+}

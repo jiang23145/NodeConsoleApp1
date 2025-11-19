@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.2191419">
+  <ItemGroup>
+    <None Remove="public\新文件夹\**" />
+    <TypeScriptConfiguration Remove="public\新文件夹\**" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>书籍展示</title>
+    <link href="../css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .selectPage {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+    </style>
+
+</head>
+
+<body onload="getbooks();">
+    <div class="container mt-5">
+        <div class="row row-cols-1 row-cols-md-4 g-5" id="nihao"></div>
+        <!-- 省略分页部分 -->
+    </div>
+    
+    <div>
+    <nav class="mt-5 mb-5">
+        <ul class="pagination d-flex justify-content-center">
+            <li class="page-item">
+                <a class="page-link" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            <li class="page-item"><a class="page-link" id="1">1</a></li>
+            <li class="page-item"><a class="page-link" id="2">2</a></li>
+            <li class="page-item"><a class="page-link" id="3">3</a></li>
+            <li class="page-item"><a class="page-link" id="4">4</a></li>
+            <li class="page-item">
+                <a class="page-link" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+    </div>
+    <script src="../js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body onload="renderPage(1)">
+    <div id="result"></div>
+    <div id="pagination"></div>
+    <script>
+    // 假设这是你的数据
+    const dataList = [
+        "数据1", "数据2", "数据3", "数据4", "数据5",
+        "数据6", "数据7", "数据8", "数据9", "数据10",
+        "数据11"
+    ];
+
+    const pageSize = 5; // 每页条数
+    let currentPage = 1;
+
+    function renderPage(page) {
+        currentPage = page;
+        const start = (page - 1) * pageSize;
+        const end = start + pageSize;
+        const pageData = dataList.slice(start, end);
+
+        // 渲染数据
+        document.getElementById('result').innerHTML = pageData.map(item => `<div>${item}</div>`).join('');
+
+        // 渲染分页按钮
+        const pageCount = Math.ceil(dataList.length / pageSize);
+        let paginationHtml = '';
+        for (let i = 1; i <= pageCount; i++) {
+            paginationHtml += `<button onclick="renderPage(${i})"${i === page ? ' disabled' : ''}>${i}</button>`;
+        }
+        document.getElementById('pagination').innerHTML = paginationHtml;
+    }
+
+    // 初始渲染
+    // renderPage(1); // 已在body的onload中调用
+    </script>
+</body>
+</html>

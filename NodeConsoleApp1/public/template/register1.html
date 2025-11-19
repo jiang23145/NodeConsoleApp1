@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>这是我的注册账户</title>
+   
+    <script src="../js/register2.js" type="text/javascript"></script>
+</head>
+<body>
+    <div id="zhuche">
+        <h1>注册账户</h1>
+        <form onsubmit="register(event)">
+            <input type="text" name="name" id="name" maxlength="8"/><br />
+            <input type="password" name="mima" id="mima" maxlength="8" /><br />
+            <input type="password" name="queding" id="queding"/><br />
+            <input type="submit" value="提交" id="btn_1" />
+            <input type="reset" value="重置" /><br />
+        </form>
+        
+    </div>
+    <script>   
+     
+        document.getElementById("queding").addEventListener("blur", function () {
+            var password = document.getElementById("mima").value;
+       
+            var confirmPassword = document.getElementById("queding").value;
+            if (password !== confirmPassword) {
+                
+                alert("密码不一致，请重新输入");
+                
+            }
+        });
+
+    </script>
+
+</body>
+</html>
